@@ -23,13 +23,19 @@ textarea { width:100%; margin-top:0.3em; margin-bottom:0.5em; height:60px; borde
   nav { flex-direction:column; }
   nav button { width:90%; margin:0.2em auto; }
 }
+
+footer.legal-footer { margin-top:2em; padding:1.2em 1em 2em; background:#004D40; color:#e0f2f1; font-size:0.95em; }
+footer.legal-footer a { color:#fff; }
+footer.legal-footer p { margin:0.4em 0; }
+.disclaimer { background:#fff3e0; border-left:4px solid #e65100; border-radius:8px; padding:0.8em 1em; margin:1em 0; }
+.disclaimer p { margin:0; }
 </style>
 </head>
 <body>
 
 <header>
 <h1 id="title">Therapie-Begleiter</h1>
-<p id="subtitle">DBT & Verhaltenstherapie Selbsthilfe</p>
+<p id="subtitle">Skills aus der DBT und Verhaltenstherapie zur Selbsthilfe</p>
 </header>
 
 <nav>
@@ -53,6 +59,11 @@ textarea { width:100%; margin-top:0.3em; margin-bottom:0.5em; height:60px; borde
 </nav>
 
 <main>
+
+<div class="disclaimer" role="note">
+<p><strong>Wichtig:</strong> Therapie-Begleiter ist ein psychoedukatives Selbsthilfe-Angebot. Es stellt keine Diagnose, ist kein Medizinprodukt und ersetzt keine ärztliche oder psychotherapeutische Behandlung. In akuten Krisen: Notruf 112 oder TelefonSeelsorge 0800 111 0 111 / 0800 111 0 222 (kostenlos, rund um die Uhr).</p>
+</div>
+
 <!-- ACHTSAMKEIT -->
 <section id="achtsamkeit">
 <h2 id="secAchtsamkeit">Achtsamkeit</h2>
@@ -137,10 +148,16 @@ textarea { width:100%; margin-top:0.3em; margin-bottom:0.5em; height:60px; borde
 <section id="mehr">
 <h2 id="secMehr">Mehr-Infos</h2>
 <div class="card">
-<p id="mehrtxt">Unterstütze die App: <a href="https://www.paypal.com/donate/?hosted_button_id=4F666LGY3CYVG" target="_blank">PayPal-Spende</a></p>
+<p id="mehrtxt">Freiwillige Unterstützung (keine Gegenleistung, kein Kauf): <a href="https://www.paypal.com/donate/?hosted_button_id=4F666LGY3CYVG" target="_blank" rel="noopener noreferrer">PayPal-Spende</a></p>
 <textarea id="txt_mehr" placeholder="Notizen..."></textarea>
 </div>
 </section>
+
+
+<footer class="legal-footer">
+<p>Therapie-Begleiter · psychoedukative Selbsthilfe · kein Medizinprodukt und kein Ersatz für Therapie</p>
+<p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
 
 <script>
 // Scroll Navigation
@@ -149,7 +166,7 @@ function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavi
 // Notizen speichern / laden
 function saveNotes(){ document.querySelectorAll('textarea').forEach(t=>localStorage.setItem(t.id,t.value)); }
 function loadNotes(){ document.querySelectorAll('textarea').forEach(t=>{ const v=localStorage.getItem(t.id); if(v) t.value=v; }); }
-window.onload = loadNotes;
+window.onload = function(){ loadNotes(); document.querySelectorAll('textarea').forEach(function(t){ t.addEventListener('input', saveNotes); }); };
 
 // Übersetzungen
 const translations = {
